@@ -63,7 +63,7 @@
     ],
     "pre_uninstall": [
         "$appRoot = [IO.Path]::GetFullPath((Split-Path -Parent $dir)).TrimEnd('\\')",
-        "Get-Process -ErrorAction SilentlyContinue | Where-Object {",
+        "Get-Process -Name 'sctl' -ErrorAction SilentlyContinue | Where-Object {",
         "    $processPath = $null",
         "    try { $processPath = $_.Path } catch { }",
         "    $processPath -and $processPath.StartsWith($appRoot + '\\', [StringComparison]::OrdinalIgnoreCase)",
