@@ -33,6 +33,7 @@
         "}",
         "# 2. 自动适配 Startup 目录快捷方式目标",
         "$startupDir = [Environment]::GetFolderPath('Startup')",
+        "if (-not $startupDir) { $startupDir = Join-Path $env:APPDATA 'Microsoft\\Windows\\Start Menu\\Programs\\Startup' }",
         "@('CapsLock-.lnk', 'CapsLock Extended.lnk') | ForEach-Object {",
         "    $lnkPath = Join-Path $startupDir $_",
         "    if (Test-Path $lnkPath) {",
