@@ -1,5 +1,5 @@
 {
-    "version": "1.17.2",
+    "version": "1.17.3",
     "description": "A lightweight Windows utility that turns CapsLock into a second control layer for text navigation, clipboard workflows, window management, and more.",
     "homepage": "https://github.com/CYoJkoY/CapsLock-",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/CYoJkoY/CapsLock-/releases/download/v1.17.2/CapsLock-.exe",
-            "hash": "8306be9e3873c9d10e4a83709c4cbe97899f730cc24dbf0f4727cfea04a64829"
+            "url": "https://github.com/CYoJkoY/CapsLock-/releases/download/v1.17.3/CapsLock-.exe",
+            "hash": "a37d1391a00b1c70ad9710f1d81f229faa9f5216f6b54e9e8f443108272411ab"
         },
         "32bit": {
-            "url": "https://github.com/CYoJkoY/CapsLock-/releases/download/v1.17.2/CapsLock-_x86.exe#/CapsLock-.exe",
-            "hash": "5de80a840b60038bec299c049c32ab8c8d7656c51242e67a8c0a23a697500622"
+            "url": "https://github.com/CYoJkoY/CapsLock-/releases/download/v1.17.3/CapsLock-_x86.exe#/CapsLock-.exe",
+            "hash": "66a0941862c85df3fd47540fb78c90ce482cf2046dbf993b94869132de716395"
         }
     },
     "pre_install": [
