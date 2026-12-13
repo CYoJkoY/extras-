@@ -1,5 +1,5 @@
 {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "A Rust-based Chinese Pinyin input method with translation candidates for language learning.",
     "homepage": "https://qingjian.app",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/qingjian-team/qingjian/releases/download/v0.4.0/qingjian-0.4.0-windows-x86_64-setup.exe",
-            "hash": "b6e9ff6b8ea67939bd208af23bc587b18bd86d0dc76ba3f0857a97656055930c"
+            "url": "https://github.com/qingjian-team/qingjian/releases/download/v0.4.1/qingjian-0.4.1-windows-x86_64-setup.exe",
+            "hash": "fc78e9447456ccd50cba01bf5cc24516c19c86ba821692536810f63b6d7477da"
         }
     },
     "installer": {
