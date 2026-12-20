@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/CYoJkoY/extras-/releases/download/VSCodium/VSCodium-win32-x64-1.151.1.zip",
-            "hash": "7838b343e5548c1e365c76f6000f69b5ffe2f8b4026821adec1a08fb740e8931"
+            "hash": "6ede7267fb17c90b4eafc0c4936232553a24365c01b479be8e313f5c9a6b9d13"
         }
     },
     "bin": "bin\\vscodium.cmd",
