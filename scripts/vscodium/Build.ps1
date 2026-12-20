@@ -38,14 +38,14 @@ pnpm run gulp vscode-win32-x64-min
 $package = Join-Path (Split-Path $source -Parent) 'VSCode-win32-x64'
 $editor = Join-Path $package 'VSCodium Extras.exe'
 $cli = Join-Path $package 'bin/codium-extras.cmd'
-$appProduct = Get-Content -LiteralPath "$package/resources/app/product.json" -Raw | ConvertFrom-Json
+$app = Join-Path $package 'resources/app'
+$appProduct = Get-Content -LiteralPath "$app/product.json" -Raw | ConvertFrom-Json
 if ($appProduct.commit -cne $SourceCommit -or $appProduct.version -cne $Version -or
     $appProduct.enableTelemetry -ne $false -or $appProduct.enabledTelemetryLevels.usage -ne $false -or
     $appProduct.enabledTelemetryLevels.error -ne $false -or $appProduct.appCenter -or $appProduct.updateUrl -or
     $appProduct.extensionsGallery.serviceUrl -cne 'https://open-vsx.org/vscode/gallery') {
     throw 'The packaged product does not match the expected source and privacy configuration.'
 }
-$app = Join-Path $package 'resources/app'
 foreach ($extension in $product.builtInExtensions) {
     if (!(Test-Path -LiteralPath "$app/extensions/$($extension.name)/package.json" -PathType Leaf)) {
         throw "Missing packaged extension: $($extension.name)."
@@ -73,7 +73,7 @@ if ($cliVersion[0] -cne $Version -or $cliVersion[1] -cne $SourceCommit -or $cliV
     throw "Unexpected CLI version output: $($cliVersion -join ', ')"
 }
 foreach ($notice in 'LICENSE.txt', 'ThirdPartyNotices.txt') {
-    if (!(Test-Path -LiteralPath "$package/$notice" -PathType Leaf)) { throw "Missing $notice." }
+    if (!(Test-Path -LiteralPath "$app/$notice" -PathType Leaf)) { throw "Missing $notice." }
 }
 @(
     "Source: https://github.com/microsoft/vscode/tree/$SourceCommit",
