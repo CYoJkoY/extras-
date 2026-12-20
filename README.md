@@ -14,7 +14,7 @@
   <p><a href="#what-it-is">Overview</a> · <a href="#packages">Packages</a> · <a href="#manifest-model">Manifest model</a> · <a href="#installation">Install</a> · <a href="#maintenance--support">Maintenance</a></p>
 </div>
 
-> **Boundary:** the Git tree stores Scoop manifests, PowerShell helpers, and GitHub Actions workflows rather than checked-in binaries. Selected GitHub Releases host automated Windows source builds ([`OpenSSL`](https://github.com/CYoJkoY/extras-/releases/tag/OpenSSL)) and mirrored archives ([`3rd-Sordum`](https://github.com/CYoJkoY/extras-/releases/tag/3rd-Sordum), [`TotalUninstaller`](https://github.com/CYoJkoY/extras-/releases/tag/TotalUninstaller)) when upstream sources do not provide stable versioned URLs. This is an independent community bucket, not an official Scoop collection.
+> **Boundary:** the Git tree stores Scoop manifests, PowerShell helpers, and GitHub Actions workflows rather than checked-in binaries. Selected GitHub Releases host automated Windows source builds ([`OpenSSL`](https://github.com/CYoJkoY/extras-/releases/tag/OpenSSL), [`VSCodium`](https://github.com/CYoJkoY/extras-/releases/tag/VSCodium)) and mirrored archives ([`3rd-Sordum`](https://github.com/CYoJkoY/extras-/releases/tag/3rd-Sordum), [`TotalUninstaller`](https://github.com/CYoJkoY/extras-/releases/tag/TotalUninstaller)) when upstream sources do not provide stable versioned URLs. This is an independent community bucket, not an official Scoop collection.
 
 ## <img src="assets/readme/icons/overview.svg" width="20" height="20" alt=""> What it is
 
@@ -47,6 +47,9 @@ Or browse the authoritative manifest directory on GitHub: [`bucket/`](./bucket).
 
 ### Highlighted package notes
 
+- **VSCodium Extras (Windows x64):** an independent Code - OSS build from stable [`microsoft/vscode`](https://github.com/microsoft/vscode) tags, following [`VSCodium`](https://github.com/VSCodium/vscodium)'s approach. It uses Open VSX instead of Visual Studio Marketplace, disables editor telemetry and crash uploads, and omits the Copilot Chat extension and native Copilot runtime. The open-source JavaScript debugger is retained. This is not an official Microsoft or VSCodium binary. Installed third-party extensions can have their own network behavior.
+  - The [`VSCodium` release](https://github.com/CYoJkoY/extras-/releases/tag/VSCodium) carries a versioned ZIP, SHA-256 checksum and Scoop manifest. The archive preserves upstream license notices and records the exact source commit in `BUILD-INFO.txt`.
+  - The first release generates an installable manifest with the verified ZIP's actual hash. Download `vscodium-<version>.json` as `vscodium.json` and run `scoop install .\vscodium.json`. The same file can seed `bucket/vscodium.json`; Excavator then picks up completed releases and their checksums.
 - **OpenSSL Windows source builds (`openssl4`, `openssl3`, `openssl1`):**
   - Built automatically by [`.github/workflows/openssl-mirror.yml`](./.github/workflows/openssl-mirror.yml) from official `openssl/openssl` release tags using Visual Studio 2022 (`MSVC`), `NASM`, and `jom` (`3.x` / `4.x`) or `nmake` (`1.x`), then published to the single [`OpenSSL` GitHub Release](https://github.com/CYoJkoY/extras-/releases/tag/OpenSSL) as `openssl-<version>-<arch>.zip`.
   - Each archive includes the runtime (`bin\openssl.exe`), development headers (`include\`), import/static libraries (`lib\`), default configuration (`ssl\openssl.cnf`), `LICENSE.txt`, and build provenance in `BUILD-INFO.txt`.
@@ -71,7 +74,7 @@ bucket/<package>.json
               Scoop
                 │
                 ├──► upstream release asset
-                └──► CYoJkoY/extras- Release asset (OpenSSL source build / mirror)
+                └──► CYoJkoY/extras- Release asset (source build or mirror)
 ```
 
 Key manifest fields used across this bucket include `version`, `description`, `homepage`, `license`, `architecture`, `url`, `hash`, `bin`, `shortcuts`, `env_add_path`, `env_set`, `persist`, `pre_install`, `post_install`, `pre_uninstall`, `post_uninstall`, `checkver`, and `autoupdate`.
@@ -145,6 +148,7 @@ Scripts in [`bin/`](./bin) wrap Scoop's core bucket tools against `bucket/`:
 
 - **[`ci.yml`](./.github/workflows/ci.yml) (`CI`):** runs `bin/test.ps1` (`Scoop-Bucket.Tests.ps1`) against `ScoopInstaller/Scoop` on `windows-latest` across both `powershell` and `pwsh`.
 - **[`excavator.yml`](./.github/workflows/excavator.yml) (`Excavator`):** runs every 4 hours (`18 */4 * * *`) via `ScoopInstaller/GithubActions` to check upstream releases and commit automated manifest updates.
+- **[`vscodium.yml`](./.github/workflows/vscodium.yml) (`VSCodium Extras Windows x64`):** checks the latest stable VS Code release every 4 hours (`38 */4 * * *`) or on manual dispatch. It builds from the resolved tag commit, checks the packaged privacy config and x64 CLI, and only publishes on `master`. An interrupted upload can be resumed by rerunning the failed publish job with the original artifact; existing assets are never overwritten.
 - **[`openssl-mirror.yml`](./.github/workflows/openssl-mirror.yml) (`OpenSSL Windows Source Build`):** runs every 4 hours (`07 */4 * * *`) to resolve upstream `openssl/openssl` releases (`4.x`, `3.x`, and pinned `1.1.1w`), compile missing `x64` / `x86` / `arm64` Windows archives from source, validate the resulting PE binaries, and publish `.zip` assets to the `OpenSSL` release.
 - **[`issues.yml`](./.github/workflows/issues.yml) & [`issue_comment.yml`](./.github/workflows/issue_comment.yml):** handle automated issue verification (`verify` label / hash-error fixes) and `/verify` pull request commands.
 

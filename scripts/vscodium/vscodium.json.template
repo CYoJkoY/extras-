@@ -1,0 +1,47 @@
+{
+    "version": "<version>",
+    "description": "Independent Windows x64 build of Code - OSS, with telemetry disabled and Open VSX support",
+    "homepage": "https://github.com/CYoJkoY/extras-/releases/tag/VSCodium",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/CYoJkoY/extras-/releases/download/VSCodium/VSCodium-win32-x64-<version>.zip",
+            "hash": "<sha256>"
+        }
+    },
+    "bin": "bin\\codium-extras.cmd",
+    "shortcuts": [
+        [
+            "VSCodium Extras.exe",
+            "VSCodium Extras"
+        ]
+    ],
+    "persist": "data",
+    "checkver": {
+        "url": "https://api.github.com/repos/CYoJkoY/extras-/releases/tags/VSCodium",
+        "script": [
+            "if (!$page) { return }",
+            "$uploaded = ($page | ConvertFrom-Json).assets | Where-Object state -CEQ 'uploaded' | Select-Object -ExpandProperty name",
+            "$versions = foreach ($name in $uploaded) {",
+            "    if ($name -cmatch '^vscodium-(\\d+\\.\\d+\\.\\d+)\\.json$') {",
+            "        $version = $Matches[1]",
+            "        $archive = \"VSCodium-win32-x64-$version.zip\"",
+            "        if ($archive -cin $uploaded -and \"$archive.sha256\" -cin $uploaded) { [version]$version }",
+            "    }",
+            "}",
+            "$versions | Sort-Object -Descending | Select-Object -First 1 | ForEach-Object { $_.ToString() }"
+        ],
+        "regex": "^(\\d+\\.\\d+\\.\\d+)$"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/CYoJkoY/extras-/releases/download/VSCodium/VSCodium-win32-x64-$version.zip",
+                "hash": {
+                    "url": "$url.sha256",
+                    "regex": "^([a-fA-F0-9]{64})\\b"
+                }
+            }
+        }
+    }
+}
