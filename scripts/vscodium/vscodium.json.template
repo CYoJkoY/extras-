@@ -9,11 +9,11 @@
             "hash": "<sha256>"
         }
     },
-    "bin": "bin\\codium-extras.cmd",
+    "bin": "bin\\vscodium.cmd",
     "shortcuts": [
         [
-            "VSCodium Extras.exe",
-            "VSCodium Extras"
+            "VSCodium.exe",
+            "VSCodium"
         ]
     ],
     "persist": "data",
