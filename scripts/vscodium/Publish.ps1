@@ -14,14 +14,22 @@ $archive = Join-Path $Packages $target
 if (!(Test-Path -LiteralPath $archive -PathType Leaf)) { throw "Missing build artifact: $target" }
 $sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
 
-$releaseId = gh api --paginate "repos/$repository/releases?per_page=100" --jq '.[] | select(.tag_name == "VSCodium") | .id'
+$releaseIds = @(gh api --paginate "repos/$repository/releases?per_page=100" --jq ".[] | select(.tag_name == `"$tag`") | .id")
+if ($releaseIds.Count -gt 1) { throw "Multiple releases use the tag $tag." }
+$releaseId = $releaseIds | Select-Object -First 1
 if (!$releaseId) {
-    gh release create $tag --repo $repository --target $env:GITHUB_SHA --draft --latest=false `
-        --title 'VSCodium Extras Windows x64 builds' `
-        --notes 'Independent, unsigned Windows x64 editions of Code - OSS built by extras- from stable microsoft/vscode tags. These are not official Microsoft or VSCodium packages. Each ZIP includes its build provenance and license notices.'
-    $releaseId = gh api --paginate "repos/$repository/releases?per_page=100" --jq '.[] | select(.tag_name == "VSCodium") | .id'
+    $request = @{
+        tag_name = $tag
+        target_commitish = $env:GITHUB_SHA
+        draft = $true
+        prerelease = $false
+        make_latest = 'false'
+        name = 'VSCodium Extras Windows x64 builds'
+        body = 'Independent, unsigned Windows x64 editions of Code - OSS built by extras- from stable microsoft/vscode tags. These are not official Microsoft or VSCodium packages. Each ZIP includes its build provenance and license notices.'
+    } | ConvertTo-Json
+    $releaseId = $request | gh api --method POST "repos/$repository/releases" --input - --jq '.id'
 }
-if (@($releaseId).Count -ne 1 -or !$releaseId) { throw "Could not resolve release $tag." }
+if (!$releaseId) { throw "Could not resolve release $tag." }
 
 function Get-Assets {
     gh api --paginate "repos/$repository/releases/$releaseId/assets?per_page=100" --jq '.[] | @json' |
@@ -49,5 +57,5 @@ foreach ($assetPath in $archive, "$archive.sha256", $manifestPath) {
 
 $draft = gh api "repos/$repository/releases/$releaseId" --jq '.draft'
 if ($draft -ceq 'true') {
-    gh release edit $tag --repo $repository --draft=false --latest=false
+    gh api --method PATCH "repos/$repository/releases/$releaseId" -f draft=false -f make_latest=false | Out-Null
 }
