@@ -36,8 +36,8 @@ pnpm install --frozen-lockfile
 pnpm run gulp vscode-win32-x64-min
 
 $package = Join-Path (Split-Path $source -Parent) 'VSCode-win32-x64'
-$editor = Join-Path $package 'VSCodium Extras.exe'
-$cli = Join-Path $package 'bin/codium-extras.cmd'
+$editor = Join-Path $package 'VSCodium.exe'
+$cli = Join-Path $package 'bin/vscodium.cmd'
 $app = Join-Path $package 'resources/app'
 $appProduct = Get-Content -LiteralPath "$app/product.json" -Raw | ConvertFrom-Json
 if ($appProduct.commit -cne $SourceCommit -or $appProduct.version -cne $Version -or

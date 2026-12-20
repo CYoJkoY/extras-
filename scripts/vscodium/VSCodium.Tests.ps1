@@ -9,6 +9,9 @@ Describe 'VSCodium release manifest' {
     It 'uses the verified ZIP digest and supports only Windows x64' {
         $manifest.version | Should -Be $version
         $manifest.architecture.PSObject.Properties.Name | Should -Be '64bit'
+        $manifest.bin | Should -Be 'bin\vscodium.cmd'
+        $manifest.shortcuts[0][0] | Should -Be 'VSCodium.exe'
+        $manifest.shortcuts[0][1] | Should -Be 'VSCodium'
         $manifest.architecture.'64bit'.hash | Should -Be $sha256
         $manifest.architecture.'64bit'.url | Should -Be ($manifest.autoupdate.architecture.'64bit'.url.Replace('$version', $version))
         $manifest.autoupdate.architecture.'64bit'.hash.url | Should -Be '$url.sha256'

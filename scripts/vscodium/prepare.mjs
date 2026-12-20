@@ -28,7 +28,7 @@ for (const extension of builtInExtensions) {
 }
 
 const overrides = {
-    nameShort: 'VSCodium Extras',
+    nameShort: 'VSCodium',
     nameLong: 'VSCodium Extras',
     applicationName: 'codium-extras',
     dataFolderName: '.codium-extras',
@@ -39,7 +39,7 @@ const overrides = {
     win32NameVersion: 'VSCodium Extras',
     win32RegValueName: 'VSCodiumExtras',
     win32AppUserModelId: 'Extras.VSCodium',
-    win32ShellNameShort: 'VSCodium E&xtras',
+    win32ShellNameShort: 'VSCodium',
     reportIssueUrl: 'https://github.com/CYoJkoY/extras-/issues',
     enableTelemetry: false,
     enabledTelemetryLevels: { usage: false, error: false },
