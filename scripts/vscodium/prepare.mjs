@@ -30,7 +30,7 @@ for (const extension of builtInExtensions) {
 const overrides = {
     nameShort: 'VSCodium',
     nameLong: 'VSCodium Extras',
-    applicationName: 'codium-extras',
+    applicationName: 'vscodium',
     dataFolderName: '.codium-extras',
     sharedDataFolderName: '.codium-extras-shared',
     urlProtocol: 'codium-extras',
