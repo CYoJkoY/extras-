@@ -1,5 +1,5 @@
 {
-    "version": "0.3.798",
+    "version": "0.3.978",
     "description": "A lightweight desktop code editor built in Rust for fast startup and smooth editing of very large files.",
     "homepage": "https://winc.si",
     "license": {
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/DEEIX-AI/winc/releases/download/v0.3.798/Winc-0.3.798-windows-x64-portable.zip",
-            "hash": "1ca4efbbb4508044ae22f017fdebefec851cd6193cc0aab224d3d508ad676e90"
+            "url": "https://github.com/DEEIX-AI/winc/releases/download/v0.3.978/Winc-0.3.978-windows-x64-portable.zip",
+            "hash": "8dc787a5f599a581afc5c66dd1f3931053f95b0d6214b74b881a0199e0e9b325"
         },
         "arm64": {
-            "url": "https://github.com/DEEIX-AI/winc/releases/download/v0.3.798/Winc-0.3.798-windows-arm64-portable.zip",
-            "hash": "7da269896558974e9cd0875267b1dfe086891d3344b252bec218b172cb3ca398"
+            "url": "https://github.com/DEEIX-AI/winc/releases/download/v0.3.978/Winc-0.3.978-windows-arm64-portable.zip",
+            "hash": "3870616c9095980ada09369eda2f6d40e07f926a7f8a86f5032d085096f73f67"
         }
     },
     "bin": "winc.exe",
