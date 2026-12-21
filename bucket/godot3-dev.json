@@ -13,7 +13,12 @@
       "hash": "sha512:e793991400ddad8d313b0d569b47d6ec5d1fa86a06798f78e496798d83951dda1168785a2d280fcd2f946ba3d99b366ea7731e01fda65a50ff79219c5256b221"
     }
   },
-  "bin": "godot.exe",
+  "bin": [
+    [
+      "godot.exe",
+      "godot3"
+    ]
+  ],
   "pre_install": [
     "Remove-Item \"$dir\\Godot*_console.exe\"",
     "Get-Item \"$dir\\Godot_*.exe\" | Rename-Item -NewName 'godot.exe'"
